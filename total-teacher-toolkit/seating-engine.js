@@ -94,7 +94,7 @@
       priorityStudents:(Array.isArray(raw.priorityStudents)?raw.priorityStudents:[]).filter(n=>roster.includes(n)),
       prioritySeats:(Array.isArray(raw.prioritySeats)?raw.prioritySeats:layout.prioritySeats).filter(id=>validSeats.has(id)),
       lockedStudents:(Array.isArray(raw.lockedStudents)?raw.lockedStudents:[]).filter(n=>used.has(n)),
-      lockedGroups:(Array.isArray(raw.lockedGroups)?raw.lockedGroups:[]).filter(id=>(layout.objects.some(o=>o.id===id)||layout.tableGroups.some(g=>g.id===id))),orientation:raw.orientation===180?180:0,respectGroupingRules:raw.respectGroupingRules!==false,respectEmptySeats:raw.respectEmptySeats!==false,respectPrioritySeating:raw.respectPrioritySeating!==false,respectLockedSeats:raw.respectLockedSeats!==false,showLayoutTitle:raw.showLayoutTitle!==false,showEmptySeats:raw.showEmptySeats===true,nameMode:['first','last','both'].includes(raw.nameMode)?raw.nameMode:'app'};
+      lockedGroups:(Array.isArray(raw.lockedGroups)?raw.lockedGroups:[]).filter(id=>(layout.objects.some(o=>o.id===id)||layout.tableGroups.some(g=>g.id===id))),orientation:raw.orientation===180?180:0,respectGroupingRules:raw.respectGroupingRules!==false,respectEmptySeats:raw.respectEmptySeats!==false,respectPrioritySeating:raw.respectPrioritySeating!==false,respectLockedSeats:raw.respectLockedSeats!==false,showLayoutTitle:raw.showLayoutTitle!==false,showEmptySeats:raw.showEmptySeats===true,nameMode:['first','last','first-last-initial','both'].includes(raw.nameMode)?raw.nameMode:'app'};
     return chart;
   }
   function lockedSeat(chart,seat){return (chart.lockedGroups.includes(seat.tableId)||chart.lockedGroups.includes(seat.objectId))||chart.lockedStudents.includes(chart.assignments[seat.id]);}

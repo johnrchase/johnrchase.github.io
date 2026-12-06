@@ -1,0 +1,79 @@
+/* Group-name width and scoring presentation share the existing tool palette. */
+@font-face{font-family:"TTT Score LED";src:url("fonts/DSEG7Classic-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+.controls.group-settings .group-toolbar-row .group-tools{flex:0 0 auto;min-width:0;width:auto}.controls.group-settings #groupNameTheme{width:calc(15ch + 30px);max-width:100%;font-family:inherit}
+.score-settings{display:flex;gap:10px 14px;align-items:end;flex-wrap:wrap}.score-settings label{display:flex;align-items:center;gap:5px}.score-settings label:has(input[type=number]),.score-settings label:has(select){flex-direction:column;align-items:flex-start}.score-settings input[type=number]{width:105px}.score-settings select{min-width:125px}
+#scoringPanel .tool-stage{display:block;min-width:0;width:100%;container:score-stage / inline-size}#scoringPanel .score-settings{margin-bottom:8px}
+#scoringPanel .score-rows{width:100%;display:grid;gap:0;margin:8px 0;border:1px solid var(--line);border-radius:7px;background:var(--panel);overflow:hidden;flex:none}
+#scoringPanel .team-score-row{padding:6px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--text);min-width:0}
+#scoringPanel .team-score-row:last-child{border-bottom:0}
+#scoringPanel .team-score-row[data-view=leaderboard]{background:var(--score-team-bg,var(--panel));border-color:var(--score-team-color,var(--line));box-shadow:inset 4px 0 var(--score-team-color,var(--line))}
+.score-row-heading{display:flex;gap:8px;align-items:center;justify-content:space-between;min-width:0}
+#scoringPanel .score-name,#scoringPanel .score-value{color:var(--text);text-shadow:none}
+#scoringPanel .score-name{font-size:1rem;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.score-step{height:32px;width:32px;min-width:32px;padding:0;font-size:1.15rem!important;font-weight:800;touch-action:manipulation}
+.score-value{min-width:32px;text-align:center;font-size:1.15rem;font-weight:850;font-variant-numeric:tabular-nums}
+.score-track{height:34px;position:relative;min-width:0;margin-top:2px;border-bottom:2px dashed var(--muted);background:linear-gradient(transparent 88%,color-mix(in srgb,var(--accent) 12%,transparent) 88%)}
+.score-track[hidden]{display:none}
+.score-racer{position:absolute;left:0;bottom:1px;font-size:28px;line-height:1;transition:left .4s ease;z-index:1;width:40px;text-align:center}
+.score-racer{color:var(--score-team-color,#64748b);height:34px}.score-racer-art{display:block;width:40px;height:34px}
+.score-flag{position:absolute;right:0;bottom:0;line-height:0;opacity:1}
+.score-flag svg{display:block;width:30px;height:34px}
+@container score-stage (min-width:520px){
+  #scoringPanel .team-score-row[data-view=race]{display:grid;grid-template-columns:minmax(100px,18%) minmax(0,1fr) auto;align-items:center;gap:12px;min-height:48px;padding:5px 10px}
+  #scoringPanel [data-view=race] .score-row-heading{display:contents}
+  #scoringPanel [data-view=race] .score-name{grid-column:1;grid-row:1}
+  #scoringPanel [data-view=race] .score-track{grid-column:2;grid-row:1;margin:0}
+  #scoringPanel [data-view=race] .score-controls{grid-column:3;grid-row:1}
+}
+#scoringPanel.tool-big .score-step,#scoringPanel.tool-popup .score-step{width:36px;min-width:36px;height:36px}
+#scoringPanel.tool-big .score-value,#scoringPanel.tool-popup .score-value{font-size:1.35rem;min-width:38px}
+#scoringPanel.tool-big .score-name,#scoringPanel.tool-popup .score-name{font-size:1.1rem}
+
+/* Put the larger score controls below the name, inside the same shaded header. */
+.card-head.score-header{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.team-score-name-row{display:flex;align-items:center;gap:8px;min-width:0}
+.team-score-card{display:flex;justify-content:center;align-items:center;padding:2px 0 0}
+.team-score-card .score-controls{max-width:100%;flex-wrap:wrap;justify-content:center;gap:7px;padding:4px 8px;border:1px solid var(--group-border,var(--line));border-radius:8px;background:color-mix(in srgb,var(--group-head,var(--panel2)) 65%,var(--panel));box-shadow:0 2px 5px #0001}
+.team-score-card .score-step{width:40px;min-width:40px;height:36px;font-size:1.5rem!important;font-weight:900;font-style:normal}
+.team-score-card .score-value{min-width:42px;font-family:"TTT Score LED","Courier New",monospace;font-size:1.6rem;font-weight:700;font-style:normal;font-synthesis:none;line-height:1.3;letter-spacing:.03em}
+.team-score-card .score-value[role=button]{cursor:text;border-radius:3px}.team-score-card .score-value[role=button]:hover{box-shadow:inset 0 0 0 1px var(--accent)}.team-score-card .score-value[aria-disabled=true]{cursor:default}
+.team-score-card .score-editor{min-width:0;max-width:100%;height:36px;padding:3px;border:1px solid var(--accent);border-radius:3px;background:var(--panel);color:var(--text);font:700 1.4rem/1.2 "TTT Score LED",monospace;text-align:center;box-sizing:content-box}.score-step{touch-action:none;user-select:none;-webkit-user-select:none}
+
+/* Winner celebration. */
+.score-winner{position:relative;width:min(550px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--panel);color:var(--text);text-align:center}
+.score-winner::backdrop{background:#07111dbb}.score-trophy{font-size:70px}.score-winner h2{font-size:clamp(1.5rem,4vw,2.3rem);overflow-wrap:anywhere;margin:8px 0}
+.score-winner ol{list-style:none;padding:0;position:relative;z-index:1}.score-winner li{font-size:1rem;padding:10px}.score-winner .tools-actions{justify-content:center;position:relative;z-index:1}
+.score-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}.score-confetti span{position:absolute;top:-20px;width:9px;height:15px;animation:scoreFall 3s ease-in forwards}
+@keyframes scoreFall{to{transform:translate(var(--drift),750px) rotate(650deg);opacity:0}}
+@media(max-width:760px){
+  body.mobile-layout .controls.group-settings .group-toolbar-row .group-tools{flex:1 1 100%;width:100%}
+  .score-controls{margin-left:auto}.score-step{min-width:36px;height:36px}
+  .score-settings select{min-width:0}.score-settings label{max-width:100%}
+  .team-score-card .score-controls{margin:0;gap:4px;padding:3px 4px}.team-score-card .score-step{width:30px;min-width:30px;height:34px}.team-score-card .score-value{min-width:30px;font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.score-racer{transition:none}.score-confetti{display:none}}
+
+.score-step{display:inline-flex!important;align-items:center;justify-content:center;line-height:1!important;text-align:center}
+.volume-control{position:relative;display:flex;align-items:center}#volumeButton{width:36px;height:36px;padding:0}#volumePopover{position:absolute;right:0;top:calc(100% + 8px);z-index:1000;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 22px #0002;min-width:210px}#volumePopover[hidden]{display:none}#volumePopover label{display:block;font-weight:700}#masterVolume{width:100%;margin:10px 0}#masterMute{width:100%}.music-controls{display:flex;align-items:end;justify-content:center;gap:12px;flex-wrap:wrap}.music-controls label{display:flex;flex-direction:column;gap:6px}#musicPanel .tool-stage{padding:24px;text-align:center}#musicPanel.tool-big .music-controls,#musicPanel.tool-popup .music-controls{font-size:clamp(1rem,3vw,2rem)}
+
+/* Draw symbols around their geometric center, independent of font baselines. */
+.score-step svg{display:block;flex:none;pointer-events:none}.score-step{padding:0!important}#volumePopover{display:flex;align-items:center;gap:8px;min-width:190px;padding:10px}#volumePopover #masterMute{width:30px;min-width:30px;height:30px;padding:0;display:grid;place-items:center}#volumePopover #masterVolume{width:145px;margin:0;min-width:0}#masterMute[aria-pressed="true"]{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* Center the painted marks themselves, with no glyph metrics or SVG sizing overrides. */
+.score-step{position:relative}.score-step svg{display:none!important}.score-step::before,.score-step[data-score-step="1"]::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:currentColor;width:12px;height:3px;pointer-events:none}.score-step[data-score-step="1"]::after{width:3px;height:12px}
+
+.music-controls label{min-width:0;max-width:100%}.music-controls select{max-width:100%;width:100%;box-sizing:border-box}.music-credit{overflow-wrap:anywhere}
+
+.music-transport,.music-volume{display:flex;align-items:center;justify-content:center;gap:8px}.music-transport .btn,.music-volume .btn{width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none}.music-transport .btn[aria-pressed="true"]{background:var(--accent);color:white}.music-volume input{min-width:80px;width:145px}.music-controls{align-items:center;flex-direction:column}.music-controls>select{width:min(100%,360px)}.music-controls svg{display:block}.group-settings-tabs{flex-wrap:wrap}.playlist-setting-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.playlist-setting-row label{flex:1;display:flex;align-items:center;gap:8px;min-width:0}.playlist-setting-row small{color:var(--muted)}.playlist-setting-row .btn{padding:5px 9px}.playlist-grip{cursor:grab;padding:5px;touch-action:none}.question-setting-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.question-setting-row label{flex:1;display:flex;align-items:baseline;gap:8px}.question-setting-row input{flex:none}#communityQuestionSettings{max-height:42vh;overflow:auto}#questionSearch,#customQuestionText{width:100%;box-sizing:border-box;margin:6px 0}#addCustomQuestion{margin-top:16px}.question-selection-actions{display:flex;gap:8px}.tool-enable-choice{display:flex;align-items:center;gap:8px;padding:12px 4px}#flagChoices .group-settings-tabs{gap:6px}#flagChoices [role=tabpanel]{min-width:0}
+
+#musicPlaylistSettings{max-height:48dvh;overflow:auto}#flagChoices .group-settings-tabs .btn{font-size:.85rem;padding:8px 10px}#mobileToolkitSettings{align-self:flex-end;width:40px;height:40px;padding:0;display:grid;place-items:center}
+
+.music-timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;width:min(100%,360px);font-size:.75rem;font-variant-numeric:tabular-nums}.music-timeline input{width:100%;min-width:0;margin:0;accent-color:var(--accent);cursor:pointer}.music-timeline input:disabled{cursor:default}.music-timeline span{white-space:nowrap}
+#flagChoices{box-sizing:border-box;width:min(900px,calc(100vw - 24px));height:min(740px,calc(100dvh - 32px));max-height:none;overflow:hidden;padding:20px}#flagChoices[open]{display:flex;flex-direction:column}#flagChoices h2{flex:none;margin:0 0 14px}#flagChoices .group-settings-tabs{display:flex;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:0;border-bottom:1px solid var(--line);padding:0 0 1px;margin-bottom:12px}#flagChoices .group-settings-tabs .btn{flex:1 0 auto;border:0;border-bottom:3px solid transparent;border-radius:5px 5px 0 0;background:transparent;color:var(--muted);padding:10px 12px;white-space:nowrap;font-size:.85rem}#flagChoices .group-settings-tabs [aria-selected=true]{border-bottom-color:var(--accent);background:var(--panel2);color:var(--text);font-weight:800}#flagChoices>[role=tabpanel]{flex:1;min-height:0;overflow:auto;padding:0 5px 12px 0}#flagChoices>[role=tabpanel][hidden]{display:none!important}#flagChoices .settings-footer{flex:none;margin:0;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;background:var(--panel)}#toolSettingsStatus{margin-right:auto;align-self:center;font-size:.78rem;font-weight:700;color:var(--muted)}#flagChoices #musicPlaylistSettings{max-height:none;overflow:visible}#flagChoices #communityQuestionSettings{max-height:35dvh;overflow:auto}
+
+.music-volume-control{position:relative;display:flex}.music-volume-control #musicVolumePopover{position:absolute;right:0;top:calc(100% + 6px);z-index:30;padding:10px;border:1px solid var(--line);border-radius:6px;box-shadow:0 5px 20px #0003;background:var(--panel);width:190px;box-sizing:border-box}.music-volume-control #musicVolumePopover[hidden]{display:none}.music-volume-control .music-volume{gap:6px}.music-volume-control .music-volume .btn{width:30px;height:30px}.music-volume-control .music-volume input{width:130px;min-width:0}.controls.group-settings .group-toolbar-row .group-member-settings{grid-template-columns:minmax(0,1fr);flex-basis:110px}.group-toolbar-row>#chooseFlags{margin-left:auto!important;align-self:flex-end}@media(max-width:760px){body.mobile-layout .group-toolbar-row>#chooseFlags{display:none}}
+
+.group-toolbar-row>#chooseFlags{margin-left:0!important}.group-toolbar-row .tk-toolbar-feedback{margin-left:auto}
+
+.activity-editor .suggestions{display:flex;align-items:center;gap:6px}.activity-editor .suggestions select{flex:1;min-width:0}.activity-editor .suggestions .btn,.activity-editor .suggestions select{height:36px;box-sizing:border-box}.activity-editor .suggestions .btn{white-space:nowrap;flex:none}.activity-editor #instructionSettings{width:36px;min-width:36px;padding:0;display:grid;place-items:center}#instructionSearch,#customInstructionText{width:100%;box-sizing:border-box;margin:6px 0}#instructionChoices{max-height:35dvh;overflow:auto}#addCustomInstruction{margin-top:16px}

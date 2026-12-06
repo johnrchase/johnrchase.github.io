@@ -167,9 +167,10 @@ body.picker-huge{overflow:hidden}body.picker-huge:before{content:"";position:fix
 @media print{.shared-workspace-header{display:none!important}}
 </style>
 <link rel="stylesheet" href="classroom-tools.css?v=2.0-30">
-<link rel="stylesheet" href="seating-chart.css?v=2.0-36">
-<link rel="stylesheet" href="mobile.css?v=2.0-32">
-<link rel="stylesheet" href="toolkit-experience.css?v=2.0-43">
+<link rel="stylesheet" href="seating-chart.css?v=2.1-21">
+<link rel="stylesheet" href="mobile.css?v=2.1-17">
+<link rel="stylesheet" href="team-scoring.css?v=2.1-22"><link rel="stylesheet" href="page-atmosphere.css?v=2.1-18">
+<link rel="stylesheet" href="toolkit-experience.css?v=2.1-17">
 <style>.shared-workspace-header>.shared-header-common{border-top:0;margin-top:0;padding-top:0}.shared-workspace-header>.shared-header-main{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}</style>
 </head>
 <body>
@@ -202,10 +203,10 @@ body.picker-huge{overflow:hidden}body.picker-huge:before{content:"";position:fix
   <section class="controls" aria-label="Team settings">
 
     <div class="field saved-class-field"><label for="savedClassSelect">Saved classes</label><div class="saved-class-row"><select id="savedClassSelect"><option value="">Choose a saved class…</option></select><button class="btn compact" id="editClassBtn" title="Rename this class">Rename</button><button class="btn compact" id="newClassBtn" title="Create a new class">New class</button><button class="btn compact" id="saveClassBtn" title="Save or update this class">Save</button><button class="btn compact" id="deleteClassBtn" title="Delete the selected saved class" disabled>Delete</button></div></div>
-  <div class="field group-tools"><label for="groupNameTheme">Group names</label><div class="group-theme-row"><select id="groupNameTheme"><option value="custom">Custom / numbered</option><option value="animals">Animals</option><option value="superheroes">Superheroes</option><option value="mathematicians">Mathematicians</option><option value="space">Space</option></select></div></div>
+  <div class="field group-tools"><label for="groupNameTheme">Group names</label><div class="group-theme-row"><select id="groupNameTheme"><option value="custom">Numbered</option><option value="animals">Animals</option><option value="superheroes">Superheroes</option><option value="mathematicians">Mathematicians</option><option value="scientists">Scientists</option><option value="space">Space</option></select></div></div>
     <div class="field number-field"><label for="groupsMain"># of Groups</label><input id="groupsMain" type="number" min="1" max="100" step="1" /></div>
     <div class="field number-field"><label for="sizeMain">Target size</label><input id="sizeMain" type="number" min="1" max="100" step="1" /></div>
-    <div class="appearance-tools" aria-label="Appearance and display"><div class="field"><div class="mode-tools" id="nameDisplayControls" role="group" aria-label="Name display"><button class="btn compact" data-name-display="first">First</button><button class="btn compact" data-name-display="last">Last</button><button class="btn compact" data-name-display="both">Both</button></div></div>
+    <div class="appearance-tools" aria-label="Appearance and display"><div class="field"><div class="mode-tools" id="nameDisplayControls" role="group" aria-label="Name display"><button class="btn compact" data-name-display="first">First</button><button class="btn compact" data-name-display="last">Last</button><button class="btn compact" data-name-display="first-last-initial" title="First name and last initial">First L</button><button class="btn compact" data-name-display="both">Both</button></div></div>
       <div class="field"><div class="font-tools" role="group" aria-label="Group font size"><button class="btn compact" id="fontDown" title="Smaller group text">A−</button><button class="btn compact" id="fontUp" title="Larger group text">A+</button></div></div>
       <div class="field"><div class="bg-color-menu"><button type="button" class="color-input" id="bgMenuButton" title="Page background color" aria-label="Page background color" aria-expanded="false" aria-controls="bgColorPanel"></button><div id="bgColorPanel" hidden><canvas id="bgColorPlane" width="200" height="140" tabindex="0" role="slider" aria-label="Background saturation and brightness. Use arrow keys to adjust." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></canvas><input id="bgHue" type="range" min="0" max="360" value="220" aria-label="Background hue"><input id="bgHex" type="text" maxlength="7" aria-label="Background hex color" spellcheck="false"><input hidden class="color-input" id="bgColor" type="color" value="#f5f7fb" title="Choose page background color" aria-label="Choose page background color"><button class="btn compact bg-reset" id="bgReset" title="Use the default background">Reset background</button></div></div></div>
       <div class="field"><label class="compact-check"><input id="groupColorsToggle" type="checkbox" checked> Group Colors</label></div>
@@ -241,7 +242,7 @@ body.picker-huge{overflow:hidden}body.picker-huge:before{content:"";position:fix
 
   <section class="restore-panel" id="restorePanel" hidden aria-labelledby="restoreHeading"><div class="restore-heading"><h2 id="restoreHeading">Absent students &amp; removed groups</h2><button class="btn compact" id="restoreAllBtn">Restore all</button></div><p>Set aside from groups and the random picker. Restore them whenever you are ready.</p><div class="restore-list" id="restoreList"></div></section>
   <div class="footerbar"><button class="btn" id="rulesBottom">Grouping rules</button></div>
-  <div class="copyright">Copyright 2026 John Chase. Made with help from ChatGPT.<br><span style="display:inline-block;margin-top:6px;font-size:12px">Version 2.0.1 &middot; <a href="../" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to Teaching Apps</a> &middot; <a href="version-history.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Version history</a></span></div>
+  <div class="copyright">Copyright 2026 John Chase. Made with help from ChatGPT.<br><span style="display:inline-block;margin-top:6px;font-size:12px">Version 2.1 &middot; <a href="../" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Back to Teaching Apps</a> &middot; <a href="version-history.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Version history</a></span></div>
 </div>
 
 <div class="overlay" id="classOverlay" role="dialog" aria-modal="true" aria-labelledby="classDialogTitle">
@@ -309,8 +310,8 @@ Parker | Quinn"></textarea></div>
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="toolkit-experience.js?v=2.0.1-1"></script>
-<script src="seating-engine.js?v=2.0.1-1"></script><script src="room-art.js?v=2.0-36"></script><script src="seating-chart.js?v=2.0.1-1"></script><script src="flag-art.js?v=2.0-6"></script><script src="community-questions.js?v=2.0-6"></script><script src="timer-art.js?v=2.0-6"></script><script src="classroom-tools.js?v=2.0-31"></script>
+<script src="toolkit-experience.js?v=2.1-23"></script>
+<script src="seating-engine.js?v=2.1-17"></script><script src="room-art.js?v=2.0-36"></script><script src="seating-chart.js?v=2.1-21"></script><script src="flag-art.js?v=2.0-6"></script><script src="community-questions.js?v=2.0-6"></script><script src="timer-art.js?v=2.0-6"></script><script src="recorded-music.js?v=2.1-17"></script><script src="activity-instructions.js?v=2.1-23"></script><script src="tool-preferences.js?v=2.1-22"></script><script src="classroom-audio.js?v=2.1-17"></script><script src="team-scoring.js?v=2.1-17"></script><script src="classroom-tools.js?v=2.1-22"></script>
 <script>
 (() => {
 'use strict';
@@ -373,7 +374,7 @@ function readSavedClass(id){
   try{const x=JSON.parse(persistentGet(SAVED_CLASS_PREFIX+id)||'');return x&&Array.isArray(x.items)?x:null;}catch(_){return null;}
 }
 function currentClassSnapshot(){
-  return {name:state.className.trim(),items:state.items.slice(),groups:state.groups,groupNames:(state.groupNames||[]).slice(),togetherText:state.togetherText||'',apartText:state.apartText||'',targetSize,lastSizingMode,absent:(state.absent||[]).map(x=>({...x})),removedGroups:(state.removedGroups||[]).map(x=>({...x,members:x.members.slice()})),nameTheme:state.nameTheme||'custom',teams:currentTeams.map(team=>team.slice()),jigsaw:jigsawOriginal,savedAt:Date.now()};
+  return {name:state.className.trim(),items:state.items.slice(),groups:state.groups,groupNames:(state.groupNames||[]).slice(),teamScores:cleanTeamScores(state.teamScores),groupScoreSets:cleanGroupScoreSets(state.groupScoreSets),togetherText:state.togetherText||'',apartText:state.apartText||'',targetSize,lastSizingMode,absent:(state.absent||[]).map(x=>({...x})),removedGroups:(state.removedGroups||[]).map(x=>({...x,members:x.members.slice()})),nameTheme:state.nameTheme||'custom',teams:currentTeams.map(team=>team.slice()),jigsaw:jigsawOriginal,savedAt:Date.now()};
 }
 function persistRulesForActiveClass(){
   if(!activeSavedId)return;
@@ -494,18 +495,32 @@ function loadFromUrl(){
 let state=loadFromUrl();
 let currentTeams=[];
 let jigsawOriginal=null;
+function cleanTeamScores(raw){const seen=new Set();return (Array.isArray(raw)?raw:[]).slice(0,100).map(entry=>{let id=typeof entry?.id==='string'?entry.id.slice(0,100):'';if(!id||seen.has(id))id='score-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);seen.add(id);return {id,points:Math.max(-999999,Math.min(999999,Math.trunc(Number(entry?.points)||0)))};});}
+function teamMembership(team){return JSON.stringify(team.slice().sort());}
+function cleanGroupScoreSets(raw){const result={};for(const mode of ['groups','jigsaw']){const set=raw?.[mode];if(set&&Array.isArray(set.teams)&&Array.isArray(set.scores)){const teams=set.teams.slice(0,100);if(teams.every(t=>Array.isArray(t)&&t.length<=10000&&t.every(n=>typeof n==='string')))result[mode]={teams:teams.map(t=>t.slice()),scores:cleanTeamScores(set.scores)};}}return result;}
+function rememberGroupScores(){ensureTeamScores();state.groupScoreSets=cleanGroupScoreSets(state.groupScoreSets);state.groupScoreSets[jigsawOriginal?'jigsaw':'groups']={teams:currentTeams.map(t=>t.slice()),scores:cleanTeamScores(state.teamScores)};}
+function recallGroupScores(mode){const set=state.groupScoreSets?.[mode],matches=new Map();if(set)set.teams.forEach((team,i)=>{const key=teamMembership(team);if(!matches.has(key))matches.set(key,[]);matches.get(key).push(set.scores[i]);});state.teamScores=currentTeams.map(team=>matches.get(teamMembership(team))?.shift()||cleanTeamScores([{}])[0]);}
+function ensureTeamScores(){const scores=cleanTeamScores(state.teamScores);state.teamScores=currentTeams.map((_,i)=>scores[i]||cleanTeamScores([{}])[0]);}
+function scoringGroups(){ensureTeamScores();return state.teamScores.map((score,i)=>({...score,label:groupLabel(i),color:groupColorsEnabled?groupPalette(i).border:'#64748b',background:groupColorsEnabled?groupPalette(i).head:''}));}
+let scoreBatchDepth=0;
+function beginTeamScoreGesture(){if(!scoreBatchDepth)recordGroupHistory();scoreBatchDepth++;}
+function endTeamScoreGesture(){scoreBatchDepth=Math.max(0,scoreBatchDepth-1);if(!scoreBatchDepth)recordGroupHistory();saveWorkspace();}
+function saveScoreChange(){if(!scoreBatchDepth)recordGroupHistory();if(window.qtgToolWindow){try{const stored=JSON.parse(persistentGet(WORKSPACE_KEY)||'null');if(stored?.snapshot&&stored.activeSavedId===activeSavedId){stored.snapshot.teamScores=state.teamScores;persistentSet(WORKSPACE_KEY,JSON.stringify(stored));}}catch(_){}}else saveWorkspace();}
+function adjustTeamScore(id,delta){ensureTeamScores();const score=state.teamScores.find(s=>s.id===id);if(!score)return;score.points=Math.max(-999999,Math.min(999999,score.points+delta));saveScoreChange();}
+function resetTeamScores(){ensureTeamScores();state.teamScores.forEach(score=>score.points=0);saveScoreChange();}
 let groupUndo=[],groupRedo=[],lastGroupSnapshot=null,groupHistoryRoster='';
 const copyGroupState=value=>JSON.parse(JSON.stringify(value));
-function groupSnapshot(){return copyGroupState({teams:currentTeams,groupNames:state.groupNames||[],nameTheme:state.nameTheme||'custom',absent:state.absent||[],removedGroups:state.removedGroups||[],groups:state.groups,targetSize,lastSizingMode,jigsaw:jigsawOriginal});}
+function groupSnapshot(){return copyGroupState({teams:currentTeams,teamScores:state.teamScores||[],groupScoreSets:cleanGroupScoreSets(state.groupScoreSets),groupNames:state.groupNames||[],nameTheme:state.nameTheme||'custom',absent:state.absent||[],removedGroups:state.removedGroups||[],groups:state.groups,targetSize,lastSizingMode,jigsaw:jigsawOriginal});}
 function resetGroupHistory(){groupUndo=[];groupRedo=[];lastGroupSnapshot=null;groupHistoryRoster='';}
 function updateGroupHistoryButtons(){if($('groupsUndo')){$('groupsUndo').disabled=!groupUndo.length;$('groupsRedo').disabled=!groupRedo.length;}}
 function recordGroupHistory(){if(window.qtgToolWindow)return;const roster=JSON.stringify(state.items);if(roster!==groupHistoryRoster){resetGroupHistory();groupHistoryRoster=roster;}const next=groupSnapshot();if(lastGroupSnapshot&&JSON.stringify(next)!==JSON.stringify(lastGroupSnapshot)){groupUndo.push(lastGroupSnapshot);if(groupUndo.length>60)groupUndo.shift();groupRedo=[];}lastGroupSnapshot=next;updateGroupHistoryButtons();}
-function travelGroupHistory(redo=false){const source=redo?groupRedo:groupUndo,destination=redo?groupUndo:groupRedo;if(!source.length)return;destination.push(groupSnapshot());const snap=copyGroupState(source.pop());currentTeams=snap.teams;for(const key of ['groupNames','nameTheme','absent','removedGroups','groups'])state[key]=snap[key];targetSize=snap.targetSize;lastSizingMode=snap.lastSizingMode;jigsawOriginal=snap.jigsaw;lastGroupSnapshot=groupSnapshot();render({rerandomize:false});showToast(redo?'Group change redone':'Group change undone');}
+function travelGroupHistory(redo=false){const source=redo?groupRedo:groupUndo,destination=redo?groupUndo:groupRedo;if(!source.length)return;destination.push(groupSnapshot());const snap=copyGroupState(source.pop());currentTeams=snap.teams;for(const key of ['groupNames','teamScores','groupScoreSets','nameTheme','absent','removedGroups','groups'])state[key]=snap[key];targetSize=snap.targetSize;lastSizingMode=snap.lastSizingMode;jigsawOriginal=snap.jigsaw;lastGroupSnapshot=groupSnapshot();render({rerandomize:false});showToast(redo?'Group change redone':'Group change undone');}
 function originalMemberIndex(name,index){if(jigsawOriginal)for(const t of jigsawOriginal.teams){const i=t.indexOf(name);if(i>=0)return i;}return index;}
 function toggleJigsaw(){
+ if(!jigsawOriginal&&currentTeams.length<2)return;rememberGroupScores();
  if(jigsawOriginal){const present=new Set(activeItems()),old=jigsawOriginal;currentTeams=old.teams.map(t=>t.filter(n=>present.has(n)));const included=new Set(currentTeams.flat());for(const n of present)if(!included.has(n))currentTeams[0].push(n);state.groupNames=old.names;state.nameTheme=old.theme;jigsawOriginal=null;}
  else{if(currentTeams.length<2)return;jigsawOriginal={teams:currentTeams.map(t=>t.slice()),names:(state.groupNames||[]).slice(),theme:state.nameTheme};const count=Math.max(...currentTeams.map(t=>t.length));currentTeams=Array.from({length:count},(_,j)=>jigsawOriginal.teams.flatMap(t=>j<t.length?[t[j]]:[]));state.groupNames=Array.from({length:count},(_,j)=>'Jigsaw '+(classroomTools.label(j)||String(j+1)));state.nameTheme='custom';}
- render({rerandomize:false});saveWorkspace();
+ recallGroupScores(jigsawOriginal?'jigsaw':'groups');render({rerandomize:false});saveWorkspace();
 }
 let nameDisplay='both';
 function displayName(raw,mode=nameDisplay){
@@ -514,7 +529,7 @@ function displayName(raw,mode=nameDisplay){
   if(comma>=0){last=text.slice(0,comma).trim();first=text.slice(comma+1).trim();}
   else {const parts=text.split(/\s+/);last=parts.length>1?parts.pop():'';first=parts.join(' ');}
   if(!first||!last)return first||last;
-  return mode==='first'?first:mode==='last'?last:first+' '+last;
+  return mode==='first'?first:mode==='last'?last:mode==='first-last-initial'?first+' '+Array.from(last)[0].toLocaleUpperCase()+'.':first+' '+last;
 }
 let classDialogMode='edit',classDialogTrigger=null;
 function openClassDialog(mode='edit'){
@@ -720,9 +735,9 @@ function groupsForTargetSize(size,count=state.items.length){ return Math.max(1,M
 function applyFontScale(){ document.documentElement.style.setProperty('--member-size',(memberScale/100)+'rem'); storageSet('qtg-font-scale',String(memberScale));seatingCharts?.afterRender?.(); }
 
 function render({rerandomize=true}={}){
-  if(rerandomize){jigsawOriginal=null;const made=splitIntoGroups(activeItems(),state.groups);currentTeams=made.groups;}
+  if(rerandomize){const wasJigsaw=!!jigsawOriginal;if(wasJigsaw)rememberGroupScores();jigsawOriginal=null;const made=splitIntoGroups(activeItems(),state.groups);currentTeams=made.groups;if(wasJigsaw)recallGroupScores('groups');}
   state.groups=currentTeams.length;
-  recordGroupHistory();
+  ensureTeamScores();recordGroupHistory();
   const ruleEval=evaluateCurrentRules();
   els.teams.innerHTML=currentTeams.map((team,i)=>{const label=groupLabel(i);return `<section class="card${groupColorsEnabled?' group-colored':''}" data-group-index="${i}"${groupColorStyle(i)}><div class="card-head"><input class="group-name-input" type="text" maxlength="60" value="${escapeHtml(label)}" data-group-name-index="${i}" aria-label="Name for group ${i+1}" title="Click to rename this group"><div class="card-head-tools"><button class="group-shuffle" type="button" data-shuffle-group="${i}" title="Randomize order within ${escapeHtml(label)}" aria-label="Randomize order within ${escapeHtml(label)}">↻</button><button class="group-grip" draggable="true" data-drag-group="${i}" aria-label="Drag to reorder ${escapeHtml(label)}" title="Drag to reorder group"><svg aria-hidden="true" width="12" height="16" viewBox="0 0 12 16" fill="currentColor"><circle cx="3" cy="3" r="1"/><circle cx="9" cy="3" r="1"/><circle cx="3" cy="8" r="1"/><circle cx="9" cy="8" r="1"/><circle cx="3" cy="13" r="1"/><circle cx="9" cy="13" r="1"/></svg></button><button class="remove-group" type="button" data-remove-group="${i}" aria-label="Remove ${escapeHtml(label)}" title="Set this group aside"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></div></div>${team.length?`<ol class="team-list" data-group-index="${i}">${team.map((n,j)=>`<li class="member" draggable="true" data-name="${escapeHtml(n)}" data-group-index="${i}" title="Drag to reorder or move to another group">${escapeHtml(displayName(n))}<button class="remove-member" type="button" data-remove-student="${j}" data-group-index="${i}" aria-label="Mark ${escapeHtml(n)} absent" title="Mark absent"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button><button class="member-grip" type="button" draggable="true" aria-label="Move ${escapeHtml(n)}" title="Drag to reorder or move to another group"><svg aria-hidden="true" width="12" height="16" viewBox="0 0 12 16" fill="currentColor"><circle cx="3" cy="3" r="1"/><circle cx="9" cy="3" r="1"/><circle cx="3" cy="8" r="1"/><circle cx="9" cy="8" r="1"/><circle cx="3" cy="13" r="1"/><circle cx="9" cy="13" r="1"/></svg></button></li>`).join('')}</ol>`:`<ol class="team-list" data-group-index="${i}"><li class="empty" style="list-style:none">Drop a name here</li></ol>`}</section>`}).join('');
   els.itemCount.textContent=activeItems().length; els.groupCount.textContent=state.groups;
@@ -855,7 +870,7 @@ function playPickSound(){
       const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
       osc.type='sine';osc.frequency.value=freq;
       gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(.08,now+delay+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.18);
-      osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+delay);osc.stop(now+delay+.2);
+      osc.connect(gain);gain.connect(window.tttAudioOutput(audioCtx));osc.start(now+delay);osc.stop(now+delay+.2);
     });
   }catch(_){}
 }
@@ -926,8 +941,8 @@ function previewMemberDrop(card,y){
 function moveName(name,from,to,before=null){if(!currentTeams[from]||!currentTeams[to]||before===name)return;const i=currentTeams[from].indexOf(name);if(i<0)return;currentTeams[from].splice(i,1);const at=before?currentTeams[to].indexOf(before):-1;currentTeams[to].splice(at<0?currentTeams[to].length:at,0,name);render({rerandomize:false});saveWorkspace();}
 function shuffleWithinGroup(index){if(!currentTeams[index]||currentTeams[index].length<2)return;currentTeams[index]=shuffle(currentTeams[index]);render({rerandomize:false});showToast(`${groupLabel(index)} order randomized`);}
 els.teams.addEventListener('click',e=>{const student=e.target.closest('[data-remove-student]'),group=e.target.closest('[data-remove-group]'),b=e.target.closest('[data-shuffle-group]');if(student)removeStudent(Number(student.dataset.groupIndex),Number(student.dataset.removeStudent));else if(group)removeGroup(Number(group.dataset.removeGroup));else if(b)shuffleWithinGroup(Number(b.dataset.shuffleGroup));});
-els.teams.addEventListener('input',e=>{const input=e.target.closest('[data-group-name-index]');if(!input)return;const i=Number(input.dataset.groupNameIndex);state.groupNames=state.groupNames||[];const typed=input.value.slice(0,60);state.groupNames[i]=(typed.trim()===`Group ${i+1}`?'':typed);updateUrl(false);if(els.imageOverlay.classList.contains('open'))makeExportCanvas();});
-els.teams.addEventListener('blur',e=>{const input=e.target.closest('[data-group-name-index]');if(!input)return;const i=Number(input.dataset.groupNameIndex);const cleaned=input.value.trim().slice(0,60);state.groupNames=state.groupNames||[];state.groupNames[i]=(cleaned&&cleaned!==`Group ${i+1}`)?cleaned:'';input.value=groupLabel(i);recordGroupHistory();updateUrl(false);},true);
+els.teams.addEventListener('input',e=>{const input=e.target.closest('[data-group-name-index]');if(!input)return;const i=Number(input.dataset.groupNameIndex);state.groupNames=state.groupNames||[];const typed=input.value.slice(0,60);state.groupNames[i]=(typed.trim()===`Group ${i+1}`?'':typed);updateUrl(false);classroomTools?.refreshScores?.();if(els.imageOverlay.classList.contains('open'))makeExportCanvas();});
+els.teams.addEventListener('blur',e=>{const input=e.target.closest('[data-group-name-index]');if(!input)return;const i=Number(input.dataset.groupNameIndex);const cleaned=input.value.trim().slice(0,60);state.groupNames=state.groupNames||[];state.groupNames[i]=(cleaned&&cleaned!==`Group ${i+1}`)?cleaned:'';input.value=groupLabel(i);recordGroupHistory();updateUrl(false);classroomTools?.refreshScores?.();},true);
 els.teams.addEventListener('dragstart',e=>{const grip=e.target.closest('[data-drag-group]');if(grip){dragData={kind:'group',from:Number(grip.dataset.dragGroup)};grip.closest('.card').classList.add('dragging');if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','group:'+dragData.from);}return;}const li=e.target.closest('.member');if(!li)return;dragData={name:li.dataset.name,from:Number(li.dataset.groupIndex)};li.classList.add('dragging');if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',li.dataset.name);}});
 els.teams.addEventListener('dragend',e=>{clearMemberPreview();e.target.closest('.member')?.classList.remove('dragging');e.target.closest('.card')?.classList.remove('dragging');document.querySelectorAll('.card.drag-over').forEach(c=>c.classList.remove('drag-over'));dragData=null;});
 els.teams.addEventListener('dragover',e=>{const card=e.target.closest('.card');if(!card||!dragData)return;e.preventDefault();document.querySelectorAll('.card.drag-over').forEach(c=>c!==card&&c.classList.remove('drag-over'));card.classList.add('drag-over');if(dragData.kind!=='group')previewMemberDrop(card,e.clientY);if(e.dataTransfer)e.dataTransfer.dropEffect='move';});
@@ -1152,6 +1167,7 @@ let classroomTools=null,seatingCharts=null;
 function currentAppPreferences(){
   return {
     classroomTools:classroomTools?.snapshot(),
+    enabledGroupNames,
     theme:document.documentElement.dataset.theme==='dark'?'dark':'light',
     backgroundColor:normalizeHexColor(storageGet('qtg-bg-color'))||'',
     memberScale,
@@ -1170,11 +1186,12 @@ function currentAppPreferences(){
 }
 function applyAppPreferences(pref){
   if(!pref||typeof pref!=='object')return;
+  if(pref.enabledGroupNames&&typeof pref.enabledGroupNames==='object'){enabledGroupNames={};for(const [theme,names]of Object.entries(pref.enabledGroupNames)){if(NAME_THEMES[theme]&&Array.isArray(names)){const valid=NAME_THEMES[theme].filter(name=>canonicalGroupNames(theme,names).includes(name));if(valid.length)enabledGroupNames[theme]=valid;}}persistentSet('ttt-group-name-options',JSON.stringify(enabledGroupNames));}
   if(pref.theme==='dark'||pref.theme==='light')applyTheme(pref.theme);
   if(typeof pref.backgroundColor==='string')applyBackgroundColor(pref.backgroundColor,{save:true});
   if(Number.isFinite(Number(pref.memberScale))){memberScale=clampInt(pref.memberScale,80,150,100);applyFontScale();}
   if(typeof pref.groupColorsEnabled==='boolean'){groupColorsEnabled=pref.groupColorsEnabled;els.groupColorsToggle.checked=groupColorsEnabled;storageSet('qtg-group-colors',groupColorsEnabled?'1':'0');}
-  if(['first','last','both'].includes(pref.nameDisplay))nameDisplay=pref.nameDisplay;
+  if(['first','last','first-last-initial','both'].includes(pref.nameDisplay))nameDisplay=pref.nameDisplay;
   classroomTools?.restore(pref.classroomTools);
   const pk=pref.picker||{};
   if(['student','group','member-position'].includes(pk.pickType))els.pickType.value=pk.pickType;
@@ -1256,7 +1273,7 @@ function normalizeImportedSnapshot(snap){
     groupNames:Array.isArray(snap.groupNames)?snap.groupNames.map(x=>String(x||'').slice(0,60)):[],
     togetherText:String(snap.togetherText||''),apartText:String(snap.apartText||''),
     targetSize:clampInt(snap.targetSize,1,100,targetSizeFor(groups,items.length)),
-    lastSizingMode:snap.lastSizingMode==='size'?'size':'groups',savedAt:Number(snap.savedAt)||Date.now()
+    teamScores:cleanTeamScores(snap.teamScores),groupScoreSets:cleanGroupScoreSets(snap.groupScoreSets),lastSizingMode:snap.lastSizingMode==='size'?'size':'groups',savedAt:Number(snap.savedAt)||Date.now()
   };
 }
 function storeImportedClass(record,index){
@@ -1326,11 +1343,17 @@ window.addEventListener('popstate',()=>{state=loadFromUrl();activeSavedId='';las
 const WORKSPACE_KEY='qtg-workspace-v2';
 let workspaceReady=false;
 const NAME_THEMES={
-  animals:['Otters','Falcons','Foxes','Pandas','Dolphins','Owls','Lynxes','Tigers','Koalas','Penguins','Wolves','Ravens'],
-  superheroes:['Black Panther','Wonder Woman','Spider-Man','Storm','Superman','Captain Marvel','Iron Man','Batman','Shuri','Thor','Ms. Marvel','The Flash'],
-  mathematicians:['Noether','Ramanujan','Johnson','Euler','Lovelace','Gauss','Mirzakhani','Turing','Kovalevskaya','Euclid','Hypatia','Tao'],
-  space:['Orion','Andromeda','Cassiopeia','Pegasus','Lyra','Phoenix','Vega','Sirius','Nova','Pulsar','Comet','Nebula']
+  animals:['Otters','Falcons','Foxes','Pandas','Dolphins','Owls','Lynxes','Tigers','Koalas','Penguins','Wolves','Ravens','Bears','Eagles','Lions','Jaguars','Cheetahs','Elephants','Giraffes','Kangaroos','Octopuses','Seals','Turtles','Zebras'],
+  superheroes:['Black Panther','Wonder Woman','Spider-Man','Storm','Superman','Captain Marvel','Iron Man','Batman','Shuri','Thor','Ms. Marvel','The Flash','Black Widow','Hawkeye','Hulk','Scarlet Witch','Ant-Man','Wasp','Aquaman','Cyborg','Green Lantern','Supergirl','Batgirl','Wolverine'],
+  mathematicians:['Noether','Ramanujan','Johnson','Euler','Lovelace','Gauss','Mirzakhani','Turing','Kovalevskaya','Euclid','Hypatia','Tao','Pascal','Fermat','Descartes','Hilbert','Riemann','Cantor','Fibonacci','Archimedes','Pythagoras','Agnesi','Brahmagupta','Al-Khwarizmi'],
+  scientists:["Einstein","Curie","Newton","Darwin","Galileo","Lovelace","Johnson","Franklin","Goodall","Wu","Carver","Faraday","Pasteur","Carson","Rubin","Ramanujan","Tesla","Hodgkin","Tu","Sagan","Hawking","McClintock","Meitner","Raman"],
+  space:['Orion','Andromeda','Cassiopeia','Pegasus','Lyra','Phoenix','Vega','Sirius','Nova','Pulsar','Comet','Nebula','Betelgeuse','Rigel','Altair','Deneb','Procyon','Polaris','Aldebaran','Antares','Arcturus','Capella','Spica','Regulus']
 };
+const scientistNameAliases={"Albert Einstein":"Einstein","Marie Curie":"Curie","Isaac Newton":"Newton","Charles Darwin":"Darwin","Galileo Galilei":"Galileo","Ada Lovelace":"Lovelace","Katherine Johnson":"Johnson","Rosalind Franklin":"Franklin","Jane Goodall":"Goodall","Chien-Shiung Wu":"Wu","George Washington Carver":"Carver","Michael Faraday":"Faraday","Louis Pasteur":"Pasteur","Rachel Carson":"Carson","Vera Rubin":"Rubin","Srinivasa Ramanujan":"Ramanujan","Nikola Tesla":"Tesla","Dorothy Hodgkin":"Hodgkin","Tu Youyou":"Tu","Carl Sagan":"Sagan","Stephen Hawking":"Hawking","Barbara McClintock":"McClintock","Lise Meitner":"Meitner","C. V. Raman":"Raman"};
+function canonicalGroupNames(theme,names){return names.map(name=>theme==='scientists'?scientistNameAliases[name]||name:name);}
+let enabledGroupNames={};try{enabledGroupNames=JSON.parse(persistentGet('ttt-group-name-options')||'{}')||{};}catch(_){}
+function groupNamePool(theme){const pool=NAME_THEMES[theme];if(!pool)return null;const enabled=enabledGroupNames[theme];const filtered=Array.isArray(enabled)?pool.filter(name=>canonicalGroupNames(theme,enabled).includes(name)):pool;return filtered.length?filtered:pool;}
+function setGroupNameOptions(theme,names){if(!NAME_THEMES[theme])return;const valid=NAME_THEMES[theme].filter(name=>names.includes(name));if(!valid.length)return;enabledGroupNames={...enabledGroupNames,[theme]:valid};persistentSet('ttt-group-name-options',JSON.stringify(enabledGroupNames));if(state.nameTheme===theme)generateGroupNames();saveWorkspace();}
 function activeItems(){
   const excluded=new Map();
   [...(state.absent||[]).map(x=>x.name),...(state.removedGroups||[]).flatMap(x=>x.members)].forEach(n=>excluded.set(n,(excluded.get(n)||0)+1));
@@ -1342,12 +1365,12 @@ function validTeams(teams){
   return expected.length===actual.length&&expected.every((n,i)=>n===actual[i]);
 }
 function restoreClassExtras(snap){
-  resetGroupHistory();
+  resetGroupHistory();state.teamScores=cleanTeamScores(snap.teamScores);state.groupScoreSets=cleanGroupScoreSets(snap.groupScoreSets);
   jigsawOriginal=null;
   const remaining=state.items.slice();
   const take=name=>{const i=remaining.indexOf(name);if(i<0)return false;remaining.splice(i,1);return true;};
   state.absent=(Array.isArray(snap.absent)?snap.absent:[]).filter(x=>x&&typeof x.name==='string'&&take(x.name)).map(x=>({name:x.name,group:clampInt(x.group,0,99,0),position:clampInt(x.position,0,10000,0)}));
-  state.removedGroups=(Array.isArray(snap.removedGroups)?snap.removedGroups:[]).filter(x=>x&&Array.isArray(x.members)).map(x=>({name:String(x.name||'Group').slice(0,60),customName:String(x.customName??x.name??'').slice(0,60),index:clampInt(x.index,0,99,0),members:x.members.filter(n=>typeof n==='string'&&take(n))}));
+  state.removedGroups=(Array.isArray(snap.removedGroups)?snap.removedGroups:[]).filter(x=>x&&Array.isArray(x.members)).map(x=>({name:String(x.name||'Group').slice(0,60),customName:String(x.customName??x.name??'').slice(0,60),index:clampInt(x.index,0,99,0),score:cleanTeamScores([x.score])[0],members:x.members.filter(n=>typeof n==='string'&&take(n))}));
   state.nameTheme=Object.hasOwn(NAME_THEMES,snap.nameTheme)?snap.nameTheme:'custom';
   currentTeams=validTeams(snap.teams)?snap.teams.map(t=>t.slice()):[];
   if(validTeams(snap.teams)){state.groups=currentTeams.length;const j=snap.jigsaw;if(j&&Array.isArray(j.teams)&&j.teams.length&&j.teams.every(t=>Array.isArray(t)&&t.every(n=>typeof n==='string'))&&Array.isArray(j.names)){jigsawOriginal={teams:j.teams.map(t=>t.slice()),names:j.names.map(n=>String(n).slice(0,60)),theme:Object.hasOwn(NAME_THEMES,j.theme)?j.theme:'custom'};}}
@@ -1359,8 +1382,8 @@ function removeStudent(group,position){
 function removeGroup(index){
   if(!currentTeams[index])return;
   state.removedGroups=state.removedGroups||[];
-  state.removedGroups.push({name:groupLabel(index),customName:state.groupNames[index]||'',index,members:currentTeams[index].slice()});
-  currentTeams.splice(index,1);state.groupNames.splice(index,1);
+  state.removedGroups.push({name:groupLabel(index),customName:state.groupNames[index]||'',index,members:currentTeams[index].slice(),score:{...state.teamScores[index]}});
+  currentTeams.splice(index,1);state.groupNames.splice(index,1);state.teamScores.splice(index,1);
   (state.absent||[]).forEach(x=>{if(x.group>index)x.group--;});
   render({rerandomize:false});
 }
@@ -1374,7 +1397,7 @@ function restoreStudent(index,renderNow=true){
 function restoreGroup(index,renderNow=true){
   const [entry]=(state.removedGroups||[]).splice(index,1);if(!entry)return;
   const at=Math.min(entry.index,currentTeams.length);
-  currentTeams.splice(at,0,entry.members.slice());
+  currentTeams.splice(at,0,entry.members.slice());state.teamScores.splice(at,0,cleanTeamScores([entry.score])[0]);
   while(state.groupNames.length<at)state.groupNames.push('');
   state.groupNames.splice(at,0,entry.customName??entry.name);
   (state.absent||[]).forEach(x=>{if(x.group>=at)x.group++;});
@@ -1389,7 +1412,7 @@ function reorderGroup(from,to){
   if(from===to||!currentTeams[from]||!currentTeams[to])return;
   const labels=currentTeams.map((_,i)=>groupLabel(i));
   const order=currentTeams.map((_,i)=>i);order.splice(to,0,order.splice(from,1)[0]);
-  currentTeams=order.map(i=>currentTeams[i]);state.groupNames=order.map(i=>labels[i]);
+  currentTeams=order.map(i=>currentTeams[i]);state.groupNames=order.map(i=>labels[i]);state.teamScores=order.map(i=>state.teamScores[i]);
   (state.absent||[]).forEach(x=>{const i=order.indexOf(x.group);if(i>=0)x.group=i;});
   render({rerandomize:false});
 }
@@ -1400,7 +1423,7 @@ function renderRestorePanel(){
 }
 function generateGroupNames(){
   state.nameTheme=$('groupNameTheme').value;
-  const pool=NAME_THEMES[state.nameTheme];
+  const pool=groupNamePool(state.nameTheme);
   const names=pool?shuffle(pool):[];
   state.groupNames=currentTeams.map((_,i)=>pool?names[i%names.length]+(i>=names.length?` ${Math.floor(i/names.length)+1}`:''):'');
   render({rerandomize:false});
@@ -1428,7 +1451,7 @@ document.addEventListener('input',()=>queueMicrotask(saveWorkspace));
 document.addEventListener('change',()=>queueMicrotask(saveWorkspace));
 document.addEventListener('click',()=>queueMicrotask(saveWorkspace));
 window.addEventListener('pagehide',saveWorkspace);
-classroomTools=window.initClassroomTools({onFlagsReady:()=>{if(els.imageOverlay.classList.contains('open'))makeExportCanvas();},escape:escapeHtml,randomInt,teams:()=>currentTeams,memberIndex:originalMemberIndex,jigsaw:toggleJigsaw,isJigsaw:()=>!!jigsawOriginal,displayName,groupLabel,colorStyle:groupColorStyle,className:()=>state.className,save:saveWorkspace,notify:showToast,closePickerHuge:()=>setPickerHuge(false)});
+classroomTools=window.initClassroomTools({scoreGroups:scoringGroups,adjustTeamScore,resetTeamScores,beginTeamScoreGesture,endTeamScoreGesture,classKey:()=>(activeSavedId||'draft:'+state.className)+'|'+(jigsawOriginal?'jigsaw':'groups'),groupNameThemes:()=>NAME_THEMES,groupNamePool,currentGroupTheme:()=>state.nameTheme,setGroupNameOptions,onFlagsReady:()=>{if(els.imageOverlay.classList.contains('open'))makeExportCanvas();},escape:escapeHtml,randomInt,teams:()=>currentTeams,memberIndex:originalMemberIndex,jigsaw:toggleJigsaw,isJigsaw:()=>!!jigsawOriginal,displayName,groupLabel,colorStyle:groupColorStyle,className:()=>state.className,save:saveWorkspace,notify:showToast,closePickerHuge:()=>setPickerHuge(false)});
 if(!window.qtgToolWindow)seatingCharts=window.initSeatingCharts({escape:escapeHtml,randomInt,roster:activeItems,rules:()=>buildConstraintModel(activeItems()),groups:()=>currentTeams,classKey:()=>activeSavedId||'draft:'+(state.className.trim()||state.items.slice().sort().join('|')),className:()=>state.className,displayName,fontScale:()=>memberScale/100,read:persistentGet,write:persistentSet,notify:showToast,downloadJson:downloadJsonFile});
 if(!window.qtgToolWindow)buildWorkspaceHeader();
 function buildWorkspaceHeader(){
@@ -1436,11 +1459,12 @@ function buildWorkspaceHeader(){
   const shared=document.createElement('section');shared.className='shared-workspace-header';shared.setAttribute('aria-label','Workspace, class and appearance');shared.innerHTML='<div class="shared-header-main"></div><div class="shared-header-common"></div>';app.prepend(shared);
   shared.firstElementChild.append(document.querySelector('.sc-tabs'),document.querySelector('.saved-class-field'));
   const classLabel=shared.querySelector('.saved-class-field>label');if(classLabel)classLabel.remove();$('savedClassSelect').setAttribute('aria-label','Saved classes');
-  const common=shared.lastElementChild;common.append(document.querySelector('.brand'),$('editBtn'),$('rulesBtn'),$('nameDisplayControls').closest('.field'),$('fontDown').closest('.field'),$('bgMenuButton').closest('.field'),$('themeBtn').closest('.field'));shared.prepend(common);
+  const common=shared.lastElementChild;common.append(document.querySelector('.brand'),$('editBtn'),$('rulesBtn'),$('nameDisplayControls').closest('.field'),$('fontDown').closest('.field'),$('bgMenuButton').closest('.field'),document.querySelector('.volume-control'),$('themeBtn').closest('.field'));shared.prepend(common);
   const memberSettings=document.createElement('div');memberSettings.className='group-member-settings';const memberLabel=$('memberLabels').closest('label'),caption=document.createElement('span');caption.className='member-label-caption';caption.textContent='Member labels';for(const node of [...memberLabel.childNodes])if(node.nodeType===3)node.remove();memberLabel.prepend(caption);memberSettings.append(memberLabel,$('chooseFlags'));controls.append(memberSettings,$('groupColorsToggle').closest('.field'));
   appearance.remove();controls.classList.add('group-settings');controls.setAttribute('aria-label','Groups and tools settings');const instructions=controls.querySelector('.activity-editor');if(instructions)controls.append(instructions);
-  const groupActions=document.querySelector('.topbar .actions');groupActions.classList.add('group-mode-actions');$('rerunTop').textContent='Randomize!';groupActions.prepend($('rerunTop'),$('displayClass'),$('jigsawGroups'));$('displayClass').textContent='Display';groupActions.append($('groupsMain').closest('.field'),$('sizeMain').closest('.field'),$('groupNameTheme').closest('.field'),memberSettings,$('groupColorsToggle').closest('.field'));groupActions.classList.add('group-toolbar-row');if(instructions)instructions.before(groupActions);else controls.append(groupActions);oldTop.remove();
+  const groupActions=document.querySelector('.topbar .actions');groupActions.classList.add('group-mode-actions');$('rerunTop').textContent='Randomize!';groupActions.prepend($('rerunTop'),$('displayClass'),$('jigsawGroups'));$('displayClass').textContent='Display';groupActions.append($('groupsMain').closest('.field'),$('sizeMain').closest('.field'),$('groupNameTheme').closest('.field'),memberSettings,$('groupColorsToggle').closest('.field'));groupActions.append($('chooseFlags'));groupActions.classList.add('group-toolbar-row');if(instructions)instructions.before(groupActions);else controls.append(groupActions);oldTop.remove();
   const historyButtons=['Undo','Redo'].map((label,i)=>{const button=document.createElement('button');button.id='groups'+label;button.className='btn compact';button.title=label+' group change ('+(i?'Ctrl+Shift+Z / Ctrl+Y':'Ctrl+Z')+')';button.setAttribute('aria-label',label+' group change');button.innerHTML=$('sc'+label).innerHTML;button.onclick=()=>travelGroupHistory(i===1);return button;});$('jigsawGroups').after(...historyButtons);updateGroupHistoryButtons();
+  const fitTheme=()=>{const select=$('groupNameTheme'),context=document.createElement('canvas').getContext('2d');context.font=getComputedStyle(select).font;select.style.width=Math.ceil(context.measureText('Mathematicians').width+38)+'px';};requestAnimationFrame(fitTheme);document.fonts?.ready.then(fitTheme);window.addEventListener('resize',fitTheme);
   document.addEventListener('keydown',event=>{if(event.defaultPrevented||(!event.ctrlKey&&!event.metaKey)||event.altKey||!$('seatingCharts').hidden||document.querySelector('dialog[open],.overlay.open,.class-display.active')||event.target.closest('input,textarea,select,[contenteditable=true]'))return;const key=event.key.toLowerCase();if(key==='z'||key==='y'){event.preventDefault();travelGroupHistory(key==='y'||event.shiftKey);}});
 }
 autoInit();
@@ -1452,7 +1476,7 @@ function autoInit(){
   loadImageExportPreferences();
   restoreWorkspace();
   if(!window.qtgToolWindow)classroomTools.shuffleLabels();
-  render({rerandomize:!window.qtgToolWindow||!validTeams(currentTeams)});
+  render({rerandomize:!validTeams(currentTeams)});
   refreshSavedClasses();
   if(incomingShare.has('instructions'))classroomTools.restore({...classroomTools.snapshot(),instructions:incomingShare.get('instructions')});
   if(incomingShare.has('highlighted')){try{const names=JSON.parse(incomingShare.get('highlighted'));if(Array.isArray(names))classroomTools.highlight(names.filter(n=>activeItems().includes(n)));}catch(_){}}
@@ -1460,7 +1484,7 @@ function autoInit(){
 }
 })();
 </script>
-<script src="background-picker.js?v=2.0-33"></script>
-<script src="mobile.js?v=2.0-32"></script>
+<script src="background-picker.js?v=2.0-33"></script><script src="page-backgrounds.js?v=2.1-17"></script><script src="page-atmosphere.js?v=2.1-18"></script>
+<script src="mobile.js?v=2.1-17"></script>
 </body>
 </html>

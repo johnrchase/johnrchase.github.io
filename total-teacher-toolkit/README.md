@@ -1,4 +1,4 @@
-# Total Teacher Toolkit 2.0
+# Total Teacher Toolkit 2.1
 
 A browser-based classroom toolkit with Groups & Tools, Seating Chart, and an independent Room Designer. Open `index.html` or serve this folder as a static site. Keep its JavaScript, CSS, artwork, question bank, and backgrounds together.
 
@@ -34,7 +34,7 @@ Teacher/Student view rotates the editor perspective. Display for class fills the
 
 ## Tools and mobile
 
-The five tools are Random Picker, Countdown timer, Stopwatch, Community Builder, and Clock. Tools can collapse, enlarge, or pop out; pop-outs have tool tabs and responsive controls. Stopwatch decimals can be hidden completely. Community Builder includes previous-question history. Desktop backgrounds and tool visibility/styles are remembered.
+The seven tools are Random Picker, Countdown timer, Stopwatch, Community Builder, Clock, Team scoring, and Ambient music. Tools can collapse, enlarge, or pop out; pop-outs have tool tabs and responsive controls. Stopwatch decimals can be hidden completely. Community Builder includes previous-question history. Desktop backgrounds and tool visibility/styles are remembered.
 
 Phones get Groups and Tools tabs, readable full-width groups, touch-sized controls, and a single-tool chooser. Desktop version exposes all features, including seating and room design; Mobile version returns to the phone interface.
 
@@ -54,4 +54,46 @@ Run focused engine tests with `node --test seating-engine.test.cjs` from this fo
 
 Run `node toolkit-experience.browser.test.cjs` with Playwright available to Node and its Chromium installed. Alternatively, set `TOOLKIT_BROWSER` to a Chrome/Chromium executable. This scoped test starts a temporary local server, uses an isolated browser profile, and checks help search, focus handling, save feedback, empty-room guidance, and substitute print content/options. It does not modify your saved classes.
 
-Version 2.0.1 remains in development until the release is confirmed. Maintain the concise user-facing entry in `version-history.html`; committing does not publish a release. Bundled artwork credits are in `flag-art-LICENSE.txt`, `recycling-symbol-LICENSE.txt`, and `backgrounds/credits.json`.
+Version 2.1 remains in development until the release is confirmed. Maintain the concise user-facing entry in `version-history.html`; committing does not publish a release. Bundled artwork credits are in `flag-art-LICENSE.txt`, `recycling-symbol-LICENSE.txt`, and `backgrounds/credits.json`.
+
+The group settings gear has Group names and Member labels tabs. Group-name choices start enabled and can be restricted per theme (at least one must remain); choices are saved with app preferences. The Seating Chart Students tray can sort the full list by First name or Last name without moving students.
+
+## Team scoring
+
+Expand Team scoring in the tool dock, or choose it in the mobile Tools menu. Show scores adds a large upright seven-segment number and minus/plus controls beneath each group name inside its shaded header; the tool controls work whether this is checked or not. Click a group-card score to type a whole number (Enter or click away to save; Escape cancels). Score increment controls the points added or subtracted per step. Hold minus/plus to repeat and accelerate; one hold is one undo step. Choose horses, cars, runners, rockets, or a ranked leaderboard. Race lanes share a compact surface; wide views put names, tracks, and scoring controls on one row. Racers face the pole-mounted checkered finish flag, and scenic views retain readable foreground colors. Leave Winning points blank for an open-ended game, or enter a positive whole-number target for an automatic trophy, standings, and confetti celebration. Sound controls score tones and the winning fanfare. Finish game shows standings manually, including ties. Reset scores asks for confirmation; New game in the celebration starts at zero.
+
+Scores are stored per class and group and are included in roster saves, working drafts, and JSON backups. Group reorder and remove/restore keep the scores attached; group undo/redo also restores score edits. Big mode enlarges the view. A same-origin pop-out synchronizes scoring controls with the open main window. Turning Show scores off hides the card controls without resetting points. Without a winning target, races use a clearly labelled relative scale; negative points remain visible while the race marker stays at the start.
+
+Run `node team-scoring.browser.test.cjs` with Playwright available and optional `TOOLKIT_BROWSER`. The test checks controls, game targets, race/leaderboard styles, celebrations, class persistence/backups, group changes/history, pop-outs, and mobile.
+
+First L in the shared name controls shows first names plus last initials (for example Alex S.) and leaves single-name entries unchanged. This display preference also applies in tools, seating charts, and exported views. Hide seated students defaults on in the Seating Chart Students tray, remembers explicit on/off choices, and filters the list without changing assignments and is remembered. The toolbar warning includes a count and names for any unseated students. Team racers use native SVG artwork colored from the group palette: horse saddles, car/rocket bodies, and runner clothing.
+
+Group-card scores use the bundled upright DSEG7 Classic Bold font by keshikan (v0.46, https://github.com/keshikan/DSEG). Its unmodified WOFF2 and SIL Open Font License are in `fonts/`; no font service is needed at runtime. Leaderboard rows use the corresponding group header colors.
+
+### Audio and ambient music
+The top Volume button opens a global slider and an icon-only mute toggle (slider shows zero while muted and restores its previous level on unmute) for app sounds, including pop-outs. Ambient music offers 20 recorded instrumental tracks by Kevin MacLeod, with Play/Pause and visible source/license credits. Tracks stream from the composer on demand (Internet required); playback never starts automatically. Scoring settings sit beneath the standings.
+
+Recorded alternatives: [20-track shortlist with preview, download, and attribution links](music-shortlist.md). These tracks are available in Ambient music; the recordings stream on demand and are not bundled into the repository.
+
+Original groups and jigsaw groups maintain separate scores. Switching back restores scores for groups with identical members, even if member/group order or names change. Changed memberships start at zero when switching modes. Both sets persist in saved classes and backups.
+
+### Personal tool settings
+The top gear opens Toolkit settings: Group names, Member labels, Music selection, Community builders, Instructions, and Tools. Music selection lets you reorder tracks by dragging, arrow buttons, or Alt + arrow keys, and omit tracks. Music transport has icon-only Play/Pause, previous/next, and shuffle, plus a Volume button beside Shuffle that opens mute and a slider synchronized with the header and pop-outs. Tracks advance automatically.
+
+Community builders lists every built-in prompt, with search and checkboxes. Add or delete your own questions (up to 50, 500 characters each). Tools enables or removes individual sidebar tools. Music and Community builder gears open the same dialog directly on their settings tabs. Choose Save Settings to persist these personal choices in browser storage and cookies and synchronize them across windows. Cancel or Escape discards the draft. The dialog keeps a fixed footprint with a scrolling panel and persistent footer.
+
+Music includes a draggable timeline, elapsed time, and remaining time. The background color popover also offers the existing image backgrounds and a Color only option. The Weather button beside it offers Off, Snow, Rain, Cloudy, and Sun; effects include fluttering six-armed snowflakes, thicker rain, wispy clouds drifting at varied heights and speeds, and an arcing sun with light clouds, more frequent birds, and butterflies following smooth wander-steering paths. They ignore clicks, honor reduced motion, synchronize with pop-outs, and appear only in Groups & Tools (including enlarged/fullscreen tools).
+
+The main Toolkit settings gear sits at the far right of the Groups & Tools toolbar. Background thumbnails load in small batches after the picker opens.
+
+For the 2.1 tools and atmosphere checks, run `team-scoring.browser.test.cjs`, `audio.browser.test.cjs`, `tool-settings.browser.test.cjs`, `atmosphere-settings.browser.test.cjs`, and `weather-player.browser.test.cjs` with the same Playwright setup. Recorded-track browser tests use local audio fixtures; live playback and scrubbing were also checked against Water Lily.
+
+Seating Fill always uses available empty seats if any roster students are unseated; it leaves the saved Respect empty seats option unchanged. Fill also contains Remove all. Fill, Randomize, and Shuffle within tables sit after Undo/Redo. The Students header keeps an icon-only sync button accessible when collapsed. Right-click a seat or seated student to lock/unlock the student or table, or remove the student. All post-2.0 changes are recorded under 2.1; there was no separate 2.0.1. Run `seating-controls.browser.test.cjs` for these seating toolbar, Fill, sync, and context-menu checks.
+
+Seating toolbar controls share a 36 px height. Students has Sort First, Sort Last, and a fixed-width Hide Seated/Show All toggle with tooltips. Seated students remain hidden by default. The warning alert also reports added/removed class-roster names until the chart roster is synchronized.
+
+Room Designer: the gear at the far right of the editing toolbar opens Room settings in a dialog. Done or Escape closes it and returns focus to the gear.
+
+Activity Instructions includes Clear and a gear shortcut beside the suggestion dropdown. Its Instructions settings tab offers 42 editable selections (22 initially enabled), search, and up to 50 saved custom instructions. Save Settings keeps the choices in browser storage and cookies; Cancel discards the draft.
+
+The expanded prompts use original classroom-ready wording informed by [Cornell collaborative-learning guidance](https://teaching.cornell.edu/teaching-resources/active-collaborative-learning/collaborative-learning/laying-groundwork), [CMU group-work guidance](https://www.cmu.edu/teaching/designteach/design/instructionalstrategies/groupprojects/challenges.html), and [Michigan guidelines for using groups effectively](https://crlt.umich.edu/gsis/p4_1_5). Run `activity-instructions.browser.test.cjs` for focused checks.
