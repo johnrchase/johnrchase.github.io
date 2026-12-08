@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id),body=document.body;
   let desktop=false,section='groups',tool='pickerPanel';
   try{desktop=sessionStorage.getItem('ttt-desktop-view')==='true';}catch(_){}
-  const tools=[['pickerPanel','Random Picker'],['timerPanel','Countdown timer'],['stopwatchPanel','Stopwatch'],['communityPanel','Community Builder'],['clockPanel','Clock'],['scoringPanel','Team scoring'],['musicPanel','Ambient music']];
+  const tools=[['pickerPanel','Random Picker'],['timerPanel','Countdown timer'],['stopwatchPanel','Stopwatch'],['communityPanel','Community Builder'],['clockPanel','Clock'],['scoringPanel','Team scoring'],['musicPanel','Ambient music'],...TTT_DAILY_TOOLS.map(t=>[t.panel,t.title]),...TTT_MEDIA_TOOLS.map(t=>[t.panel,t.title])];
   const nav=document.createElement('nav');nav.className='mobile-navigation';nav.setAttribute('aria-label','Mobile workspace');
   nav.innerHTML='<div class="mobile-tabs"><button class="btn" id="mobileGroups" aria-pressed="true">Groups</button><button class="btn" id="mobileTools" aria-pressed="false">Tools</button></div><button class="btn" id="mobileDesktop">Desktop version</button><p id="mobileDesktopNote">More features, including Seating Charts and Room Designer, are available in the Desktop version.</p>';
   document.querySelector('.app').prepend(nav);
